@@ -32,14 +32,14 @@ En la mayoría de clubes de fútbol base amateur o semiprofesional, la operativa
 
 ## 2. Reparto Genérico para 4 Personas (Elige tu Rol)
 
-Como el proyecto tiene **5 módulos técnicos (`M0`–`M4`)** y sois **4 personas**, la carga más equilibrada es unir **`M0` (Núcleo, Días 1–2) + `M2` (El Despacho, el módulo funcional más ligero, sin Stripe)** en **ROL 1**, dejando los otros 3 módulos dedicados al 100%:
+Como el proyecto tiene **5 módulos técnicos (`M0`–`M4`)** y sois **4 personas**, el reparto más eficaz une en **ROL 1** el núcleo (`M0`, Días 1–2) y la automatización IA (`M4`, de mayor riesgo técnico), mientras **ROL 4** asume *El Despacho* (`M2`, CRUD clásico sin Stripe) más el liderazgo de **QA, pruebas y manuales**:
 
 | Rol (4 Personas) | Módulos | Perfil Recomendado | Carga Real | Referencia Visual Ya Disponible |
 | :--- | :--- | :--- | :--- | :--- |
-| **ROL 1** | **M0 + M2** *(Núcleo/Auth/CI + El Despacho)* | Backend / DevOps / Integrador | `31 pts` · Días 1–2 levanta Docker, Postgres, JWT, seed y shell Web (`M0`); luego implementa plantillas, cuotas manuales y patrocinadores (`M2`) + pruebas `403`. | Shell + vistas de directiva en `Frontend_Web/CanteraOS-main` |
+| **ROL 1** | **M0 + M4** *(Núcleo/Auth/CI + Extras IA)* | Backend / DevOps / Automatización IA | `44 pts` · Días 1–2 levanta Docker, Postgres, JWT, seed y shell Web (`M0`); luego Bot Telegram + n8n + IA, marcador live, cromos FIFA y cartel PNG (`M4`). | Shell Web + diálogo base de cartel en `Frontend_Web/CanteraOS-main` |
 | **ROL 2** | **M1** *(El Banquillo)* | Full-Stack (Spring + React) | `26 pts` · Tablas `events`, `callups`, `lineups`, `announcements` + vistas web de convocatorias, pizarra 4-3-3 con suplentes, pase de lista, acta y tablón. | Vistas de entrenador en `Frontend_Web/CanteraOS-main` |
-| **ROL 3** | **M3** *(La Grada · App Android)* | Móvil (React Native / Android) | `34 pts` · App Android `.apk` completa (4 pestañas, GPS, BLE, `AsyncStorage` offline, cromo, marcador) + evidencias 5.2 DAM. *(ROL 1 puede ayudarle con el endpoint Java `/grada/sync`)*. | Pantallas y flujo en `Frontend_App/CanteraOS_App` |
-| **ROL 4** | **M4** *(Extras IA: Voz, Cartel, Cromos)* | Automatización IA + Full-Stack | `26 pts` · Bot Telegram + flujo `n8n` + LLM/Whisper, tabla `match_events`, marcador en vivo, cálculo de cromos, widget web de voz y cartel Canvas PNG. | Diálogo base de cartel en `Frontend_Web/CanteraOS-main` |
+| **ROL 3** | **M3** *(La Grada · App Android)* | Móvil (React Native / Android) | `34 pts` · App Android `.apk` completa (4 pestañas, GPS, BLE, `AsyncStorage` offline, cromo, marcador) + evidencias 5.2 DAM. *(ROL 4 puede ayudarle con `/grada/sync`)*. | Pantallas y flujo en `Frontend_App/CanteraOS_App` |
+| **ROL 4** | **M2 + QA** *(El Despacho + Calidad/Defensa)* | Full-Stack + QA/Seguridad | `26 pts` · Tablas `fees`, `sponsors` + CRUD plantillas/cuotas manuales/patrocinadores (`M2`) + pruebas `T-01`..`T-06`, manuales y coordinación de defensa. | Vistas de directiva en `Frontend_Web/CanteraOS-main` |
 
 ---
 
@@ -53,8 +53,8 @@ SEMANA 1 (Días 1-2) ──► HITO H0 [ROL 1 · M0 Bloqueante]: Monorepo + Dock
         ┌──────────────────┼──────────────────┬──────────────────┐
         ▼                  ▼                  ▼                  ▼
 SEMANA 1 (Días 3-5): 4 personas en paralelo (contratos de `03_base_de_datos_y_contratos_de_api.md`)
-   [ROL 1 · M2]       [ROL 2 · M1]       [ROL 3 · M3]       [ROL 4 · M4]
-   Despacho/Fees      Banquillo/Callups  Móvil RN (Mock)    Telegram->n8n->POST
+   [ROL 1 · M4]       [ROL 2 · M1]       [ROL 3 · M3]       [ROL 4 · M2]
+   Telegram->n8n      Banquillo/Callups  Móvil RN (Mock)    Despacho/Fees
         │                  │                  │                  │
         └────────┬─────────┴────────┬─────────┘                  │
                  ▼                  ▼                            ▼

@@ -1,6 +1,6 @@
 # 🏢 Playbook Módulo M2 — El Despacho (Directiva, Cuotas Manuales y QA Seguridad)
 
-> **Rol:** **ROL 1** (Segunda fase tras cerrar `M0` · Desarrollador de El Despacho + QA Seguridad).  
+> **Rol:** **ROL 4** (Desarrollador de El Despacho + Liderazgo QA, Seguridad y Defensa).  
 > **Rama Git:** `feat/despacho`.  
 > **Carpetas de Propiedad Exclusiva:**  
 > `backend/.../despacho/**`, `backend/.../db/migration/V20261210_03*`, `web/src/modules/despacho/**`.

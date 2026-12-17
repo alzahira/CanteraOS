@@ -31,7 +31,7 @@ REGLAS ESTRICTAS DE COLABORACIÓN (NO VIOLAR):
 ## 2. Tarjetas de Encargo por Rol (4 Personas · 5 Módulos)
 
 ### 🧱 ENCARGO A0 — ROL 1 (Núcleo, Auth, Club e Infraestructura)
-> **Cuándo lanzar:** Día 1 (Bloqueante). Una vez fusionado en `main`, el mismo ROL 1 continúa con **A2 (El Despacho)** mientras ROL 2, ROL 3 y ROL 4 arrancan en paralelo.
+> **Cuándo lanzar:** Día 1 (Bloqueante). Una vez fusionado en `main`, el mismo ROL 1 continúa con **A4 (Extras IA)** mientras ROL 2, ROL 3 y ROL 4 trabajan en paralelo.
 
 ```text
 TU ROL: Agente A0 (Arquitecto Base e Integración · ROL 1).
@@ -75,10 +75,10 @@ ENTREGABLES:
    - Pase de lista, cierre de acta post-partido y tablón de anuncios.
 ```
 
-### 🏢 ENCARGO A2 — ROL 1 (El Despacho — Directiva y Cuotas Manuales)
+### 🏢 ENCARGO A2 — ROL 4 (El Despacho — Directiva y Cuotas Manuales)
 
 ```text
-TU ROL: Agente A2 (Módulo El Despacho · ROL 1, tras cerrar A0).
+TU ROL: Agente A2 (Módulo El Despacho · ROL 4).
 CARPETAS ASIGNADAS: `backend/.../despacho` y `web/src/modules/despacho`.
 
 TAREA:
@@ -102,7 +102,7 @@ ENTREGABLES:
 
 ```text
 TU ROL: Agente A3 (Módulo La Grada - App Móvil Android React Native · ROL 3).
-CARPETAS ASIGNADAS: `mobile/` (exclusivo) y `backend/.../grada` (puede apoyarse en ROL 1 para el endpoint Java `/grada/sync`).
+CARPETAS ASIGNADAS: `mobile/` (exclusivo) y `backend/.../grada` (puede apoyarse en ROL 4 para el endpoint Java `/grada/sync`).
 
 TAREA:
 Desarrolla la aplicación móvil para familias en React Native (TypeScript) enfocada en Android (generación de APK), siguiendo el diseño y flujo visual del prototipo `Frontend_App/CanteraOS_App`, cumpliendo `Documentos/03_base_de_datos_y_contratos_de_api.md` y los criterios del apartado 5.2 (RA02) de DAM.
@@ -122,10 +122,10 @@ ENTREGABLES:
    - **Inalámbricos BLE (5.2.c):** Solicitar permisos Bluetooth en Android y listar dispositivos BLE cercanos con su nombre y RSSI.
 ```
 
-### 🎙️ ENCARGO A4 — ROL 4 (Extras IA, Cartelería y Cromos)
+### 🎙️ ENCARGO A4 — ROL 1 (Extras IA, Cartelería y Cromos)
 
 ```text
-TU ROL: Agente A4 (Módulos Estrella: Marcador por Voz, Cartelería y Cromos · ROL 4).
+TU ROL: Agente A4 (Módulos Estrella: Marcador por Voz, Cartelería y Cromos · ROL 1, tras cerrar A0).
 CARPETAS ASIGNADAS: `backend/.../extras`, `automation/n8n`, `web/src/modules/extras`.
 
 TAREA:
@@ -159,14 +159,14 @@ ENTREGABLES:
 | **5.2.g** Pruebas en emulador | Registro de pruebas de interfaz en Android Studio Emulator | ROL 3 (M3) | ⬜ |
 | **5.2.h** Despliegue en móvil real | Archivo `CanteraOS.apk` y fotografía/vídeo ejecutándose en smartphone Android físico | ROL 3 (M3) | ⬜ |
 | **5.2.i–j** Documentación y permisos | Explicación de compilación Gradle y tabla de permisos declarados en `AndroidManifest.xml` | ROL 3 / ROL 1 | ⬜ |
-| **5.2.k–l** Proyecto y manuales | Manual de instalación (ROL 1), Manuales de usuario (ROL 1, ROL 2, ROL 3) y bibliografía | Todo el equipo (4) | ⬜ |
+| **5.2.k–l** Proyecto y manuales | Manual de instalación (ROL 1), Manuales de usuario (ROL 4 coordina, entre todo el equipo) y bibliografía | ROL 4 / Equipo (4) | ⬜ |
 
 ### B. Ejecución de Pruebas y Control (Apartado 5.a – 5.g)
 | ID | Criterio / Requisito | Escenario de Prueba | Responsable | Resultado Esperado | Estado |
 | :--- | :--- | :--- | :--- | :--- | :---: |
-| **T-01** | Seguridad menores (5.g) | `familia1` (tutora de Álvaro id=9) intenta consultar el cromo o cuota de `playerId: 1` (`familia2`) | ROL 1 (M0+M2) | Respuesta HTTP `403 Forbidden` | ⬜ |
+| **T-01** | Seguridad menores (5.g) | `familia1` (tutora de Álvaro id=9) intenta consultar el cromo o cuota de `playerId: 1` (`familia2`) | ROL 4 (M2+QA) | Respuesta HTTP `403 Forbidden` | ⬜ |
 | **T-02** | Flujo convocatoria (5.a) | Entrenador publica partido $\rightarrow$ Familia confirma en Android $\rightarrow$ Web refresca | ROL 2 / ROL 3 | Estado cambia a `ASISTIRE` | ⬜ |
-| **T-03** | Cuotas manuales (5.a) | Directiva marca cuota como pagada $\rightarrow$ Familia consulta app móvil | ROL 1 / ROL 3 | Estado cambia a `PAGADA` | ⬜ |
-| **T-04** | Marcador por voz (5.c) | Audio por Telegram con minuto erróneo $\rightarrow$ Entrenador corrige antes de confirmar | ROL 4 (M4) | Marcador publica minuto corregido | ⬜ |
+| **T-03** | Cuotas manuales (5.a) | Directiva marca cuota como pagada $\rightarrow$ Familia consulta app móvil | ROL 4 / ROL 3 | Estado cambia a `PAGADA` | ⬜ |
+| **T-04** | Marcador por voz (5.c) | Audio por Telegram con minuto erróneo $\rightarrow$ Entrenador corrige antes de confirmar | ROL 1 (M4) | Marcador publica minuto corregido | ⬜ |
 | **T-05** | Persistencia offline (5.b) | Abrir app móvil sin Wi-Fi ni datos móviles tras haber cargado una convocatoria | ROL 3 (M3) | Muestra convocatoria guardada y banner offline | ⬜ |
-| **T-06** | Prueba con usuarios (5.f) | 1 compañero externo actúa como entrenador y otro como padre sin instrucciones previas | ROL 4 (M4) | Completan convocatoria y registro de incidencias | ⬜ |
+| **T-06** | Prueba con usuarios (5.f) | 1 compañero externo actúa como entrenador y otro como padre sin instrucciones previas | ROL 4 (QA) | Completan convocatoria y registro de incidencias | ⬜ |

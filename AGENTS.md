@@ -7,7 +7,7 @@
 - Diseño visual de referencia Móvil: `Frontend_App/CanteraOS_App`.
 
 ## Guardarraíles Obligatorios (Zero-Violation)
-1. **Propiedad estricta de carpetas:** Cada rol (`ROL 1: M0+M2`, `ROL 2: M1`, `ROL 3: M3`, `ROL 4: M4`) solo crea y modifica archivos dentro de las carpetas asignadas a su módulo. Si necesita un cambio en otro módulo o en los contratos, se detiene y lo solicita antes de editar fuera de su ámbito.
+1. **Propiedad estricta de carpetas:** Cada rol (`ROL 1: M0+M4`, `ROL 2: M1`, `ROL 3: M3`, `ROL 4: M2+QA`) solo crea y modifica archivos dentro de las carpetas asignadas a su módulo. Si necesita un cambio en otro módulo o en los contratos, se detiene y lo solicita antes de editar fuera de su ámbito.
 2. **Migraciones Flyway:** Formato obligatorio `VYYYYMMDD_HHMM__modulo_descripcion.sql`. Prohibido usar `V2__`, `V3__`, etc. Prohibido editar migraciones ya fusionadas en `main`.
 3. **Java `record` en API:** Prohibido devolver o recibir entidades JPA (`@Entity`) en controladores REST. Todo DTO de entrada/salida es un `record` en `<modulo>/dto/`.
 4. **Seguridad y protección de menores:** Todo endpoint con rol `FAMILIA` debe extraer `authenticatedUser.id` del JWT y verificar `player.parentUser.id.equals(userId)`. Si no coincide, lanzar `403 Forbidden`. Nunca confiar en un `playerId` pasado por query/body sin validarlo.

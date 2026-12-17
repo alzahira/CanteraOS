@@ -1,6 +1,6 @@
 # 📱 Playbook Módulo M3 — La Grada (App Móvil Android + Fachada Offline + Evidencias 5.2 DAM)
 
-> **Rol:** **ROL 3** (Desarrollador Móvil Android React Native + Evidencias 5.2 DAM · *ROL 1 puede apoyarle en `backend/.../grada` si prioriza el APK*).  
+> **Rol:** **ROL 3** (Desarrollador Móvil Android React Native + Evidencias 5.2 DAM · *ROL 4 puede apoyarle en `backend/.../grada` si prioriza el APK*).  
 > **Rama Git:** `feat/mobile-grada`.  
 > **Carpetas de Propiedad Exclusiva:**  
 > `mobile/**` (completo), `backend/.../grada/**`.

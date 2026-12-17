@@ -55,7 +55,7 @@
 ```text
 CanteraOS/
 ├── .github/workflows/ci.yml              # Build automático Backend + Web (ROL 1 · M0)
-├── automation/n8n/voice-tracker.json     # Flujo Telegram -> IA -> Backend (ROL 4 · M4)
+├── automation/n8n/voice-tracker.json     # Flujo Telegram -> IA -> Backend (ROL 1 · M4)
 ├── docker-compose.yml                    # PostgreSQL 16 + Adminer (ROL 1 · M0)
 ├── Documentos/                           # Documentación oficial del equipo y agentes
 │   ├── 00_resumen_ejecutivo_y_visi_n_de_producto.md
@@ -75,10 +75,10 @@ CanteraOS/
 │       │   ├── shared/                   # DTOs base y excepciones comunes (ROL 1 · M0)
 │       │   ├── auth/                     # Login, JwtService, filtros de rol (ROL 1 · M0)
 │       │   ├── club/                     # Entidades base: Club, Team, Player, User (ROL 1 · M0)
-│       │   ├── despacho/                 # Cuotas manuales y Patrocinadores (ROL 1 · M2)
+│       │   ├── despacho/                 # Cuotas manuales y Patrocinadores (ROL 4 · M2)
 │       │   ├── banquillo/                # Eventos, Convocatorias, Alineación, Actas (ROL 2 · M1)
-│       │   ├── grada/                    # Fachada móvil (/api/v1/grada/sync para caché offline) (ROL 3 / ROL 1)
-│       │   └── extras/                   # Voz (webhook), Cromos y Cartelería (ROL 4 · M4)
+│       │   ├── grada/                    # Fachada móvil (/api/v1/grada/sync para caché offline) (ROL 3 / ROL 4)
+│       │   └── extras/                   # Voz (webhook), Cromos y Cartelería (ROL 1 · M4)
 │       └── resources/
 │           ├── application.yml
 │           └── db/migration/             # Scripts SQL Flyway con marca temporal
@@ -89,9 +89,9 @@ CanteraOS/
 │       ├── components/                   # Layout, Navbar, Sidebar, Tarjetas UI (ROL 1 · M0)
 │       ├── context/                      # AuthContext (gestión de usuario y rol) (ROL 1 · M0)
 │       ├── modules/
-│       │   ├── despacho/                 # Vistas de Directiva (ROL 1 · M2)
+│       │   ├── despacho/                 # Vistas de Directiva (ROL 4 · M2)
 │       │   ├── banquillo/                # Vistas de Entrenador (ROL 2 · M1)
-│       │   └── extras/                   # Bandeja de goles por voz y Cartelería (ROL 4 · M4)
+│       │   └── extras/                   # Bandeja de goles por voz y Cartelería (ROL 1 · M4)
 │       └── App.tsx                       # Enrutado protegido por rol (ROL 1 · M0)
 │
 └── mobile/                               # App Móvil Familias (React Native + TS - ROL 3 · M3)

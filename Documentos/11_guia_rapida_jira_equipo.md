@@ -14,17 +14,16 @@
 
 ## 2. Cómo repartiros en 4 personas y asignaros los tickets
 
-Como sois **4 personas** y hay **5 módulos técnicos** (`M0`–`M4`), **ROL 1 asume `M0 + M2`** (porque `M0` ocurre en Días 1–2 y `M2` es el módulo funcional más ligero, sin Stripe). Cada persona elige un rol, abre sus **Epics** y se asigna sus tareas en Jira (`Persona asignada` → tu nombre):
+Como sois **4 personas** y hay **5 módulos técnicos** (`M0`–`M4`), **ROL 1 asume `M0 + M4`** (Días 1–2 levanta la base `M0` y después aborda la parte de IA/n8n `M4`), mientras **ROL 4 asume `M2 + QA`** (*El Despacho*, sin Stripe, más la coordinación de pruebas y manuales). Cada persona elige un rol, abre sus **Epics** y se asigna sus tareas en Jira (`Persona asignada` → tu nombre):
 
 | Rol (4 Personas) | Módulos | Epics | Tus Tareas | Etiquetas filtro | Playbooks + Prompts en el repo |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **ROL 1** | **M0 + M2** *(Núcleo + Despacho)* | `KAN-1` y `KAN-3` | `KAN-7`..`10` y `KAN-16`..`18` | `Rol-1`, `M0-Core`, `M2-Despacho` | `06_playbook_modulo_0_nucleo.md` y `08_playbook_modulo_2_despacho.md` |
+| **ROL 1** | **M0 + M4** *(Núcleo + Extras IA)* | `KAN-1` y `KAN-5` | `KAN-7`..`10` y `KAN-25`..`28` | `Rol-1`, `M0-Core`, `M4-ExtrasIA` | `06_playbook_modulo_0_nucleo.md` y `10_playbook_modulo_4_extras_ia.md` |
 | **ROL 2** | **M1** *(El Banquillo)* | `KAN-2` | `KAN-11`..`15` | `Rol-2`, `M1-Banquillo` | `07_playbook_modulo_1_banquillo.md` |
 | **ROL 3** | **M3** *(La Grada · Android)* | `KAN-4` | `KAN-19`..`24` | `Rol-3`, `M3-LaGrada` | `09_playbook_modulo_3_la_grada.md` |
-| **ROL 4** | **M4** *(Extras IA)* | `KAN-5` | `KAN-25`..`28` | `Rol-4`, `M4-ExtrasIA` | `10_playbook_modulo_4_extras_ia.md` |
-| **Todos (QA)** | **QA · Pruebas y Defensa DAM** | `KAN-6` | `KAN-29`..`31` | `QA-DAM` | `04_prompts_para_agentes_ia_y_r_brica_dam.md` |
+| **ROL 4** | **M2 + QA** *(El Despacho + Pruebas DAM)* | `KAN-3` y `KAN-6` | `KAN-16`..`18` y `KAN-29`..`31` | `Rol-4`, `M2-Despacho`, `QA-DAM` | `08_playbook_modulo_2_despacho.md` y `04_prompts...md` |
 
-> *Reparto de `KAN-29`..`31` y apoyo:* ROL 1 lleva la prueba de seguridad `403` (`T-01`) y puede ayudar a ROL 3 con el endpoint Java `GET /api/v1/grada/sync` (`KAN-22`); ROL 3 recopila las evidencias Android RA02 (`KAN-30`); ROL 4 coordina la prueba externa `T-06` y el guion final (`KAN-31`).
+> *Apoyo y QA:* ROL 4 coordina la batería de pruebas `T-01`..`T-06` (`KAN-29`, `KAN-30`, `KAN-31`) y puede echar una mano a ROL 3 con el endpoint Java `GET /api/v1/grada/sync` (`KAN-22`); ROL 3 recopila las evidencias Android RA02.
 
 ---
 
@@ -54,12 +53,11 @@ Dentro de cada ticket verás enlaces a otras tarjetas:
 
 ## 4. Qué hacer cada uno HOY (Orden de arranque para 4 personas)
 
-1. **ROL 1 (`M0 + M2`):** Arranca ya `KAN-7` (Docker + Postgres 16) → `KAN-8` → `KAN-9` → `KAN-10`. Es la prioridad crítica del equipo (Días 1–2); en cuanto lo fusione en `main`, sigue con `KAN-16`..`KAN-18` (*El Despacho*).
+1. **ROL 1 (`M0 + M4`):** Arranca ya `KAN-7` (Docker + Postgres 16) → `KAN-8` → `KAN-9` → `KAN-10`. Es la prioridad crítica del equipo (Días 1–2); en cuanto lo fusione en `main`, continúa con `KAN-25`..`KAN-28` (*Extras IA*).
 2. **ROL 3 (`M3`):** Arranca ya `KAN-19` (levantar proyecto React Native + permisos `AndroidManifest.xml` + probar `.apk` en móvil) y maqueta las pantallas con los JSON de ejemplo.
-3. **ROL 2 (`M1`) y ROL 4 (`M4`):**
-   * Leed vuestro playbook (`07` / `10`) y el contrato `03_base_de_datos_y_contratos_de_api.md`.
-   * En **ROL 4 (`M4`)**, podéis ir creando el Bot de Telegram y el flujo en `n8n` (`KAN-25`) mientras ROL 1 termina `M0`.
-   * En cuanto ROL 1 pase `KAN-9` a **Hecho**, creáis vuestra rama desde `main` y arrancáis backend en paralelo.
+3. **ROL 2 (`M1`) y ROL 4 (`M2 + QA`):**
+   * Leed vuestro playbook (`07` / `08`) y el contrato `03_base_de_datos_y_contratos_de_api.md`.
+   * En cuanto ROL 1 pase `KAN-9` a **Hecho**, creáis vuestra rama desde `main` y arrancáis backend y web en paralelo.
 
 ---
 

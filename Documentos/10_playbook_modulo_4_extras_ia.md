@@ -1,6 +1,6 @@
 # 🎙️ Playbook Módulo M4 — Extras IA (Voz Telegram/n8n, Cartelería PNG y Cromos)
 
-> **Rol:** **ROL 4** (Desarrollador de Automatización IA, Backend de Extras y Componentes Web Estrella).  
+> **Rol:** **ROL 1** (Segunda fase tras cerrar `M0` · Automatización IA, Backend de Extras y Componentes Web Estrella).  
 > **Rama Git:** `feat/extras-ia`.  
 > **Carpetas de Propiedad Exclusiva:**  
 > `automation/n8n/**`, `backend/.../extras/**`, `backend/.../db/migration/V20261210_04*`, `web/src/modules/extras/**`.
