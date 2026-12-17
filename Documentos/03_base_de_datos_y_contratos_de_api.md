@@ -4,24 +4,24 @@
 
 ## 1. Modelo Relacional en PostgreSQL (12 Tablas)
 
-### Bloque A · Núcleo, Usuarios y Club (Propietario: Mario)
+### Bloque A · Núcleo, Usuarios y Club (M0 · ROL 1)
 1. **`clubs`**: `id`, `name`, `shield_url`, `primary_color`, `secondary_color`, `created_at`
 2. **`users`**: `id`, `club_id` (FK), `email` (UNIQUE), `password_hash`, `full_name`, `role` (`DIRECTIVA` | `ENTRENADOR` | `FAMILIA`), `telegram_chat_id`, `fcm_token`, `active`
 3. **`teams`**: `id`, `club_id` (FK), `name`, `category`, `season`, `formation` (ej. `'1-4-3-3'`)
 4. **`team_coaches`**: `team_id` (FK), `user_id` (FK) — *Clave primaria compuesta (N:M entre entrenadores y equipos).*
 5. **`players`**: `id`, `team_id` (FK), `parent_user_id` (FK $\rightarrow$ `users`), `first_name`, `last_name`, `dorsal`, `position`, `photo_url`, `fair_play_points`, `teamwork_points`
 
-### Bloque B · El Despacho (Propietario: Javier Jaenes)
+### Bloque B · El Despacho (M2 · ROL 4)
 6. **`fees`**: `id`, `club_id` (FK), `player_id` (FK), `concept`, `amount`, `due_date`, `status` (`PENDIENTE` | `PAGADA` | `VENCIDA`), `payment_method` (`EFECTIVO` | `TRANSFERENCIA`), `paid_at`, `notes`
 7. **`sponsors`**: `id`, `club_id` (FK), `name`, `logo_url`, `website_url`, `active`
 
-### Bloque C · El Banquillo (Propietario: Marco)
+### Bloque C · El Banquillo (M1 · ROL 2)
 8. **`events`**: `id`, `team_id` (FK), `type` (`PARTIDO` | `ENTRENAMIENTO`), `opponent_name`, `opponent_shield_url`, `is_home`, `event_date`, `location_name`, `latitude`, `longitude`, `status` (`PROGRAMADO` | `EN_JUEGO` | `FINALIZADO`), `home_score`, `away_score`, `match_report_notes`
 9. **`callups`**: `id`, `event_id` (FK), `player_id` (FK), `family_status` (`PENDIENTE` | `ASISTIRE` | `NO_ASISTIRE`), `family_comment`, `responded_at`, `actual_attendance` (`PRESENTE` | `AUSENTE` | `RETRASO`)
 10. **`lineups`**: `id`, `event_id` (FK), `player_id` (FK), `is_starter`, `pitch_slot` (`1..11`)
 11. **`announcements`**: `id`, `club_id` (FK), `team_id` (FK nullable), `author_id` (FK $\rightarrow$ `users`), `title`, `body`, `created_at`
 
-### Bloque D · Extras IA (Propietario: Juan Carlos)
+### Bloque D · Extras IA (M4 · ROL 1)
 12. **`match_events`**: `id`, `event_id` (FK), `player_id` (FK nullable), `team_side` (`LOCAL` | `VISITANTE`), `event_type` (`GOL` | `AMARILLA` | `ROJA`), `minute`, `raw_transcript`, `status` (`PENDIENTE_CONFIRMACION` | `CONFIRMADO` | `DESCARTADO`), `created_at`
 
 > **Regla de cálculo de Cromos (sin tabla extra, escala `0..100` en puntos de valores):**  
@@ -41,7 +41,7 @@
 
 ## 3. Contratos JSON de la API REST (`/api/v1`)
 
-### 3.1. Autenticación (Mario)
+### 3.1. Autenticación (M0 · ROL 1)
 * **`POST /api/v1/auth/login`**
   * *Request:* `{ "email": "familia1@cantera.es", "password": "password123" }`
   * *Response `200 OK`:*
@@ -64,7 +64,7 @@
   > *Nota de alcance:* En la demo cada entrenador lleva un equipo activo y cada cuenta `FAMILIA` tiene un jugador principal vinculado (`teamId` y `playerId` en el perfil autenticado).
 * **`GET /api/v1/auth/me`** $\rightarrow$ Devuelve el objeto `user` autenticado.
 
-### 3.2. El Banquillo (Marco)
+### 3.2. El Banquillo (M1 · ROL 2)
 * **`GET /api/v1/banquillo/teams/{teamId}/events`** *(Roles: `ENTRENADOR`)* $\rightarrow$ Listado de partidos y entrenamientos del equipo.
 * **`POST /api/v1/banquillo/teams/{teamId}/events`** *(Rol: `ENTRENADOR`)*
   * *Request:* `{ "type": "PARTIDO", "opponentName": "Atlético Norte", "isHome": true, "eventDate": "2026-10-17T10:30:00Z", "locationName": "Campo Municipal", "latitude": 36.6231, "longitude": -4.5012, "notes": "Estar 45 minutos antes con primera equipación." }`
@@ -127,7 +127,7 @@
   * *Request:* `{ "title": "Equipación del sábado", "body": "Recordad traer la equipación verde este sábado." }`
   * *Response `201 Created`:* `{ "id": 2, "title": "Equipación del sábado", "createdAt": "2026-10-15T10:00:00Z" }`
 
-### 3.3. El Despacho (Javier Jaenes)
+### 3.3. El Despacho (M2 · ROL 4)
 * **`GET /api/v1/despacho/teams/{teamId}/players`** *(Roles: `DIRECTIVA`, `ENTRENADOR`)* $\rightarrow$ Plantilla completa del equipo.
 * **`POST /api/v1/despacho/players`** y **`PUT /api/v1/despacho/players/{playerId}`** *(Rol: `DIRECTIVA`)*
   * *Request:* `{ "teamId": 1, "parentUserId": 3, "firstName": "Álvaro", "lastName": "Martín", "dorsal": 9, "position": "DEL" }`
@@ -158,11 +158,11 @@
   * *Response `200 OK`:* `[{ "id": 1, "name": "Deportes Encinar", "logoUrl": "https://...", "websiteUrl": "https://..." }]`
 * **`POST /api/v1/despacho/sponsors`**, **`PUT /api/v1/despacho/sponsors/{sponsorId}`**, **`DELETE /api/v1/despacho/sponsors/{sponsorId}`** *(Rol: `DIRECTIVA`)*
 
-### 3.4. La Grada — Fachada Offline Móvil (Javier Samaniego)
+### 3.4. La Grada — Fachada Offline Móvil (M3 · ROL 3)
 * **`GET /api/v1/grada/sync`** *(Rol: `FAMILIA` — deduce `teamId` y `playerId` del JWT)*
   * Devuelve en una sola llamada cacheable en `AsyncStorage` (`5.2.f`): `nextCallup`, `announcements`, `myFees`, `myCard`, `activeSponsors` y `syncedAt`.
 
-### 3.5. Extras IA — Voz, Marcador y Cromos (Juan Carlos)
+### 3.5. Extras IA — Voz, Marcador y Cromos (M4 · ROL 1)
 * **`POST /api/v1/webhooks/voice-event`** *(Header: `X-Api-Key: <N8N_SECRET>`)*
   * *Request (desde n8n):*
     ```json
