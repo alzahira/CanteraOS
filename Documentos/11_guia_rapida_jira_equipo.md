@@ -66,3 +66,21 @@ Dentro de cada ticket verás enlaces a otras tarjetas:
 * **Pon siempre la clave del ticket en tu rama o PR:** por ejemplo `feat/KAN-12-convocatorias` o título `[KAN-12] API de convocatorias`.
 * **Respeta tus carpetas exclusivas:** están escritas dentro de la descripción de cada Epic/Playbook. Si necesitas un cambio en otro módulo, coméntalo en la tarjeta correspondiente de Jira antes de tocar archivos ajenos.
 * **Antes de pasar a *Hecho*:** comprueba que el checklist de la descripción del ticket se cumple y que no has roto el build (`mvn test` / `npm run build`).
+
+---
+
+## 6. ¿Hace falta contratar un servidor? Cómo probar cada uno desde su casa
+
+**No hace falta pagar ningún servidor en la nube (VPS).** Todo el proyecto está pensado para ejecutarse **100% en local y gratis** en el ordenador de cada integrante:
+
+1. **Sincronización mediante Git + Docker + Flyway (cada uno en su PC):**
+   * Cuando un compañero fusiona una tarea en `main`, los demás solo tienen que hacer `git pull origin main`.
+   * Ejecutando `docker compose up -d` (PostgreSQL 16) + arrancando el `backend` (Spring Boot) + `web` (React), **Flyway crea automáticamente las tablas y datos nuevos de tus compañeros** en tu máquina. Así pruebas el proyecto entero en tu casa sin depender de internet ni de otro PC.
+2. **Probar la App Android (`ROL 3`) contra tu propio PC:**
+   * Aunque estéis en casas distintas, tu móvil Android y tu propio PC sí están en el **mismo Wi-Fi de tu casa**.
+   * Arrancas `docker compose up -d` y el `backend` en tu PC, miras tu IP local (`ipconfig` en Windows $\rightarrow$ ej. `192.168.1.45`) y pones `http://192.168.1.45:8080` en la pantalla de Login de la app móvil.
+3. **¿Y el flujo de Telegram + n8n (`ROL 1 · M4`)?**
+   * El nodo `Telegram Trigger` de `n8n` funciona por *polling* saliente, así que **corre en local en Docker** en el PC de ROL 1 sin abrir puertos del router ni contratar servidor, enviando los goles al backend local (`http://host.docker.internal:8080/api/v1/webhooks/voice-event`).
+   * **Si queréis hacer una prueba conjunta desde 4 casas a la vez** (por ejemplo, todos conectados al mismo backend donde corre n8n): basta con que quien tenga el backend encendido lance un túnel temporal gratuito (`cloudflared tunnel --url http://localhost:8080` o `ngrok`), o conectéis los portátiles con **Tailscale** (gratis).
+4. **Consejo para el día de la defensa en el instituto:**
+   * Llevad el proyecto corriendo en **un portátil principal** y cread una zona Wi-Fi (**hotspot con el móvil**) para conectar ese portátil y el teléfono de la demo: muchas redes Wi-Fi de institutos bloquean la comunicación directa entre dispositivos (*AP Isolation*).

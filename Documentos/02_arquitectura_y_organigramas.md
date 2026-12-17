@@ -63,8 +63,8 @@ CanteraOS/
 │   ├── 02_arquitectura_y_organigramas.md
 │   ├── 03_base_de_datos_y_contratos_de_api.md
 │   └── 04_prompts_para_agentes_ia_y_r_brica_dam.md
-├── Frontend_Web/CanteraOS-main/          # Prototipo UI de referencia Web (Lovable / React)
-├── Frontend_App/CanteraOS_App/           # Prototipo UI de referencia Móvil (Lovable / React)
+├── Frontend_Web/CanteraOS-main/          # Prototipo UI de referencia Web (React / TanStack)
+├── Frontend_App/CanteraOS_App/           # Prototipo UI de referencia Móvil (React / TanStack)
 │
 ├── backend/                              # Monolito Modular en Spring Boot 3
 │   ├── pom.xml

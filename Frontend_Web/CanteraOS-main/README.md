@@ -1,24 +1,16 @@
-# Image To Interactive Reality
+# CanteraOS · Prototipo Web (El Banquillo y El Despacho)
 
-Implement exactly the screenshot and nothing else
+Prototipo visual interactivo de los paneles Web de CanteraOS (**CD Encinar · Infantil A**).
 
-This project was built with [Lovable](https://lovable.dev).
+## Desarrollo local
 
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/039a23d4-80b0-4161-8695-0b1fb9fffce3).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+```bash
+npm install
 npm run dev
+```
+
+Para ejecutar las pruebas unitarias:
+
+```bash
+npm test
 ```
