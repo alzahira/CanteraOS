@@ -63,6 +63,10 @@ El proyecto está estructurado por paquetes exclusivos para trabajar en paralelo
 
 ```text
 CanteraOS/
+├── .github/workflows/ci.yml        # Build automático Backend (Maven) + Web (Vite/Vitest)
+├── docker-compose.yml              # PostgreSQL 16 + Adminer (localhost:8081)
+├── backend/                        # API REST Java 21 + Spring Boot 3 + Flyway + JWT (M0 operativo)
+├── web/                            # Panel Web React + Vite + Tailwind v4 (Login + AppShell operativos)
 ├── Documentos/                     # Especificación completa, contratos API, playbooks y Jira CSV
 ├── Frontend_Web/CanteraOS-main/    # Prototipo UI de referencia Web (El Banquillo y El Despacho)
 ├── Frontend_App/CanteraOS_App/     # Prototipo UI de referencia Móvil (La Grada)
@@ -83,18 +87,57 @@ CanteraOS/
 
 ---
 
-## 🚀 Cómo probar los prototipos UI locales
+## 🚀 Cómo arrancar el proyecto en local (`M0` ya operativo en `main`)
 
-Los dos prototipos visuales sirven de guía de diseño y flujo mientras se construyen `backend/`, `web/` y `mobile/`:
+> Requisitos: **Docker Desktop**, **JDK 21+** (Windows: si `JAVA_HOME` apunta a JDK 17, ajusta `$env:JAVA_HOME` a tu JDK 21/25 antes de ejecutar Maven) y **Node.js 20+**.
 
-### Prototipo Web (`El Banquillo` y `El Despacho`)
+### 1. Base de datos (PostgreSQL 16 + Adminer)
+```bash
+docker compose up -d
+```
+*(Adminer queda disponible en `http://localhost:8081`.)*
+
+### 2. Backend (`Spring Boot 3` + Flyway + JWT + Swagger)
+```powershell
+cd backend
+.\mvnw.cmd spring-boot:run
+```
+> Si en Windows el puerto `8080` está ocupado por otro servicio, arranca en `8082`:
+> ```powershell
+> $env:SERVER_PORT = "8082"
+> .\mvnw.cmd spring-boot:run
+> ```
+* **Swagger UI:** `http://localhost:8080/swagger-ui/index.html` (o `8082` si cambiaste el puerto).
+
+### 3. Frontend Web (`web/` · Login + AppShell)
+```powershell
+cd web
+npm install
+npm run dev
+```
+> Si arrancaste el backend en `8082`, indica la URL de la API antes de `npm run dev`:
+> ```powershell
+> $env:VITE_API_URL = "http://localhost:8082/api/v1"
+> npm run dev
+> ```
+* **Web local:** `http://localhost:5173`
+* **Cuentas demo (contraseña `password123`):**
+  * **Entrenador (`/banquillo`):** `mister@cantera.es`
+  * **Directiva (`/despacho`):** `directiva@cantera.es`
+  * **Familias (App móvil `La Grada`):** `familia1@cantera.es` / `familia2@cantera.es`
+
+### Prototipos UI de referencia visual (solo lectura/diseño)
+
+Los dos prototipos visuales sirven de guía de diseño y flujo mientras se completan `M1`–`M4`:
+
+#### Prototipo Web (`El Banquillo` y `El Despacho`)
 ```bash
 cd Frontend_Web/CanteraOS-main
 npm install
 npm run dev
 ```
 
-### Prototipo Móvil UI (`La Grada`)
+#### Prototipo Móvil UI (`La Grada`)
 ```bash
 cd Frontend_App/CanteraOS_App
 npm install

@@ -38,12 +38,13 @@
    * Entidades JPA (`Club`, `User`, `Team`, `Player`) + Repositorios públicos (`UserRepository`, `TeamRepository`, `PlayerRepository`, `TeamCoachRepository`) para que `M1`–`M4` puedan consultarlos sin duplicar tablas.
    * `JwtService`, `JwtAuthenticationFilter`, `AuthController` con `POST /api/v1/auth/login` y `GET /api/v1/auth/me` (usando Java `record` DTOs exactos de `Documentos/03_base_de_datos_y_contratos_de_api.md`).
 
-### C. Frontend Web (`web/`)
-1. Copiar la base visual (tokens `oklch` de `styles.css`, tipografía `Manrope`, componentes `components/ui/`, `PitchMark` y estructura Sidebar + Topbar) desde `Frontend_Web/CanteraOS-main`.
-2. **`web/src/api/httpClient.ts`:** Instancia de Axios/Fetch con baseURL por `VITE_API_URL` e interceptor que inyecta `Authorization: Bearer <token>` y redirige a `/login` si recibe `401`.
-3. **`web/src/context/AuthContext.tsx`:** Guarda token y usuario (`/auth/me`), expone `login()`, `logout()` y estado de carga.
-4. **Rutas protegidas (`App.tsx`):**
-   * `/login`: Formulario email/password (con botones rápidos opcionales de relleno para demo en desarrollo).
+### C. Frontend Web (`web/` · Shell `M0` implementado)
+1. **`web/src/styles.css` e `index.html`:** Sistema visual moderno *sports-tech* (esmeralda `#0f7653` / `#0b1f1a`, fondo claro con halos sutiles, tipografía `Plus Jakarta Sans` + `Manrope`, tokens CSS heredados por `M1` y `M2` y clases utilitarias listas: `.kpi-card`, `.glass-panel`, `.match-banner`, `.table-panel`, `.status-badge`, `.form-field`).
+2. **`web/src/components/LoginPage.tsx` y `AppShell.tsx`:** Pantalla de acceso dividida (panel visual del club con tarjetas *glassmorphism* + acceso rápido en `DEV` para `mister@cantera.es` y `directiva@cantera.es`) y layout con sidebar degradada + topbar fija translúcida (`backdrop-filter: blur`).
+3. **`web/src/api/httpClient.ts`:** Cliente Fetch tipado con baseURL por `VITE_API_URL` (por defecto `http://localhost:8080/api/v1`) que inyecta `Authorization: Bearer <token>` y redirige a `/login` si recibe `401`.
+4. **`web/src/context/AuthContext.tsx`:** Guarda token y usuario (`/auth/me`), expone `login()`, `logout()` y estado de carga.
+5. **Rutas protegidas (`App.tsx`):**
+   * `/login`: Formulario email/password (con botones rápidos de relleno para demo en desarrollo).
    * `/banquillo/*`: Protegido para `ENTRENADOR` (monta el módulo de `M1` y slots para `M4`).
    * `/despacho/*`: Protegido para `DIRECTIVA` (monta el módulo de `M2`).
    * Redirección automática según rol al iniciar sesión.

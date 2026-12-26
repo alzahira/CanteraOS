@@ -42,17 +42,17 @@ export function AppShell({
     <div className="app-shell">
       <aside className="sidebar">
         <div className="brand">
-          <PitchMark />
-          <span className="brand-name">
-            CanteraOS<span className="text-sidebar-muted">.</span>
-          </span>
+          <div className="brand-mark-wrap">
+            <PitchMark />
+          </div>
+          <div className="brand-name leading-none">Cantera<span className="text-emerald-400">OS</span></div>
         </div>
 
         <div className="club-switch">
           <div className="club-crest">CDE</div>
           <div className="flex-1 min-w-0">
             <div className="text-xs font-bold truncate">{user?.clubName ?? "CD Encinar"}</div>
-            <div className="mt-1 text-[10px] text-sidebar-muted">Temporada 2026 / 27</div>
+            <div className="mt-0.5 text-[10px] text-sidebar-muted">Temporada 2026 / 27</div>
           </div>
         </div>
 
@@ -67,9 +67,9 @@ export function AppShell({
                 onClick={() => onSelectNav?.(id)}
                 title={label}
               >
-                <Icon size={18} />
-                <span className="nav-text ml-1 text-xs">{label}</span>
-                {active && <ChevronRight className="nav-text ml-auto" size={14} />}
+                <Icon size={17} className={active ? "text-emerald-400" : ""} />
+                <span className="nav-text ml-1 text-[13px]">{label}</span>
+                {active && <ChevronRight className="nav-text ml-auto text-emerald-400" size={14} />}
               </Button>
             );
           })}
@@ -77,16 +77,16 @@ export function AppShell({
 
         <div className="sidebar-footer">
           <div className="season">
-            <Trophy size={15} />
+            <Trophy size={15} className="text-emerald-400 shrink-0" />
             <span>El futuro se juega en equipo.</span>
           </div>
 
           <div className="role-box">
-            <div className="user-profile" style={{ paddingTop: 0 }}>
+            <div className="user-profile">
               <div className="avatar">{user ? initials(user.fullName) : "CO"}</div>
               <div className="user-info flex-1 min-w-0">
                 <div className="text-xs font-semibold truncate">{user?.fullName}</div>
-                <div className="mt-1 text-[10px] text-sidebar-muted truncate">
+                <div className="mt-0.5 text-[10px] text-sidebar-muted truncate">
                   {coach ? `Entrenador · ${user?.teamName ?? "Infantil A"}` : "Directiva · Administración"}
                 </div>
               </div>
@@ -96,7 +96,7 @@ export function AppShell({
                 onClick={logout}
                 title="Cerrar sesión"
                 aria-label="Cerrar sesión"
-                className="text-sidebar-muted hover:text-sidebar-foreground hover:bg-sidebar-accent"
+                className="text-sidebar-muted hover:text-sidebar-foreground hover:bg-white/10"
               >
                 <LogOut size={16} />
               </Button>
@@ -108,21 +108,28 @@ export function AppShell({
       <div className="workspace">
         <header className="topbar">
           <div className="flex items-center gap-3">
-            <Shield size={19} className="text-primary" />
-            <span className="topbar-title">
-              {user?.clubName ?? "CD Encinar"}
-              {coach ? (
-                <span className="font-normal text-muted-foreground">
-                  {" "}
-                  · {user?.teamName ?? "Infantil A"}
-                </span>
-              ) : (
-                " · Directiva"
-              )}
+            <span className="w-8 h-8 rounded-lg bg-secondary text-primary grid place-items-center">
+              <Shield size={16} />
             </span>
+            <div>
+              <div className="topbar-title">
+                {user?.clubName ?? "CD Encinar"}
+                {coach ? (
+                  <span className="font-normal text-muted-foreground">
+                    {" "}
+                    · {user?.teamName ?? "Infantil A"}
+                  </span>
+                ) : (
+                  <span className="font-normal text-muted-foreground"> · Directiva</span>
+                )}
+              </div>
+            </div>
           </div>
           <div className="topbar-actions">
-            <span className="text-[11px] text-muted-foreground">Temporada 2026 / 27</span>
+            <span className="hidden sm:inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1 text-[11px] font-semibold text-muted-foreground shadow-xs">
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              Temporada 2026 / 27
+            </span>
             {topbarActions}
           </div>
         </header>
