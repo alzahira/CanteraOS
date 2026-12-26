@@ -1,6 +1,6 @@
 # 🧱 Playbook Módulo M0 — Núcleo, Auth, Club, Docker y CI
 
-> **Rol:** **ROL 1** (Arquitecto Base e Integración · Bloqueante en Días 1–2; luego continúa con `M4 · Extras IA`).  
+> **Rol:** **ROL 1 · Javier Jaenes Molina** (`@alzahira`) — *(Arquitecto Base e Integración · **✅ M0 completado y fusionado en `main`**; continúa con `M4 · Extras IA`)*.  
 > **Rama Git:** `main` / `feat/core-base`.  
 > **Carpetas de Propiedad Exclusiva:**  
 > `docker-compose.yml`, `.github/workflows/ci.yml`, `backend/.../config`, `backend/.../shared`, `backend/.../auth`, `backend/.../club`, `backend/.../resources/application.yml`, `backend/.../db/migration/V20261210_01*`, `web/src/api/`, `web/src/context/`, `web/src/components/`, `web/src/styles.css`, `web/src/App.tsx`.

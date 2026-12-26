@@ -14,16 +14,16 @@
 
 ## 2. Cómo repartiros en 4 personas y asignaros los tickets
 
-Como sois **4 personas** y hay **5 módulos técnicos** (`M0`–`M4`), **ROL 1 asume `M0 + M4`** (Días 1–2 levanta la base `M0` y después aborda la parte de IA/n8n `M4`), mientras **ROL 4 asume `M2 + QA`** (*El Despacho*, sin Stripe, más la coordinación de pruebas y manuales). Cada persona elige un rol, abre sus **Epics** y se asigna sus tareas en Jira (`Persona asignada` → tu nombre):
+Como sois **4 personas** y hay **5 módulos técnicos** (`M0`–`M4`), **ROL 1 (Javier Jaenes)** ya ha completado y fusionado en `main` el núcleo `M0` (`KAN-1`, `KAN-7`..`10` en **Hecho**) y continúa con `M4` (IA/n8n), mientras **ROL 4 (Javier Samaniego)** asume *El Despacho* (`M2`, sin Stripe) más QA/manuales, **ROL 2 (Mario Villa)** desarrolla *El Banquillo* (`M1`) y **ROL 3 (Marco Barbero)** desarrolla *La Grada* (`M3` Android). Aquí tenéis vuestro mapa exacto en Jira:
 
-| Rol (4 Personas) | Módulos | Epics | Tus Tareas | Etiquetas filtro | Playbooks + Prompts en el repo |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **ROL 1** | **M0 + M4** *(Núcleo + Extras IA)* | `KAN-1` y `KAN-5` | `KAN-7`..`10` y `KAN-25`..`28` | `Rol-1`, `M0-Core`, `M4-ExtrasIA` | `06_playbook_modulo_0_nucleo.md` y `10_playbook_modulo_4_extras_ia.md` |
-| **ROL 2** | **M1** *(El Banquillo)* | `KAN-2` | `KAN-11`..`15` | `Rol-2`, `M1-Banquillo` | `07_playbook_modulo_1_banquillo.md` |
-| **ROL 3** | **M3** *(La Grada · Android)* | `KAN-4` | `KAN-19`..`24` | `Rol-3`, `M3-LaGrada` | `09_playbook_modulo_3_la_grada.md` |
-| **ROL 4** | **M2 + QA** *(El Despacho + Pruebas DAM)* | `KAN-3` y `KAN-6` | `KAN-16`..`18` y `KAN-29`..`31` | `Rol-4`, `M2-Despacho`, `QA-DAM` | `08_playbook_modulo_2_despacho.md` y `04_prompts...md` |
+| Rol (4 Personas) | Titular (GitHub) | Módulos | Epics | Tus Tareas | Etiquetas filtro | Playbooks + Prompts en el repo |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **ROL 1** | **Javier Jaenes Molina** (`@alzahira`) | **M0 + M4** *(Núcleo + Extras IA)* | `KAN-1` *(✅)* y `KAN-5` | `KAN-7`..`10` *(✅)* y `KAN-25`..`28` | `Rol-1`, `M0-Core`, `M4-ExtrasIA` | `06_playbook_modulo_0_nucleo.md` y `10_playbook_modulo_4_extras_ia.md` |
+| **ROL 2** | **Mario Villa Carro** (`@marioovc`) | **M1** *(El Banquillo)* | `KAN-2` | `KAN-11`..`15` | `Rol-2`, `M1-Banquillo` | `07_playbook_modulo_1_banquillo.md` |
+| **ROL 3** | **Marco Barbero Gómez** (`@MarcoBarberoG`) | **M3** *(La Grada · Android)* | `KAN-4` | `KAN-19`..`24` | `Rol-3`, `M3-LaGrada` | `09_playbook_modulo_3_la_grada.md` |
+| **ROL 4** | **Javier Samaniego Rodríguez** (`@Jxvi07`) | **M2 + QA** *(El Despacho + Pruebas DAM)* | `KAN-3` y `KAN-6` | `KAN-16`..`18` y `KAN-29`..`31` | `Rol-4`, `M2-Despacho`, `QA-DAM` | `08_playbook_modulo_2_despacho.md` y `04_prompts...md` |
 
-> *Apoyo y QA:* ROL 4 coordina la batería de pruebas `T-01`..`T-06` (`KAN-29`, `KAN-30`, `KAN-31`) y puede echar una mano a ROL 3 con el endpoint Java `GET /api/v1/grada/sync` (`KAN-22`); ROL 3 recopila las evidencias Android RA02.
+> *Apoyo y QA:* Javier Samaniego (`ROL 4`) coordina la batería de pruebas `T-01`..`T-06` (`KAN-29`, `KAN-30`, `KAN-31`) y puede echar una mano a Marco (`ROL 3`) con el endpoint Java `GET /api/v1/grada/sync` (`KAN-22`); Marco (`ROL 3`) recopila las evidencias Android RA02.
 
 ---
 
@@ -53,11 +53,10 @@ Dentro de cada ticket verás enlaces a otras tarjetas:
 
 ## 4. Qué hacer cada uno HOY (Orden de arranque para 4 personas)
 
-1. **ROL 1 (`M0 + M4`):** Arranca ya `KAN-7` (Docker + Postgres 16) → `KAN-8` → `KAN-9` → `KAN-10`. Es la prioridad crítica del equipo (Días 1–2); en cuanto lo fusione en `main`, continúa con `KAN-25`..`KAN-28` (*Extras IA*).
-2. **ROL 3 (`M3`):** Arranca ya `KAN-19` (levantar proyecto React Native + permisos `AndroidManifest.xml` + probar `.apk` en móvil) y maqueta las pantallas con los JSON de ejemplo.
-3. **ROL 2 (`M1`) y ROL 4 (`M2 + QA`):**
-   * Leed vuestro playbook (`07` / `08`) y el contrato `03_base_de_datos_y_contratos_de_api.md`.
-   * En cuanto ROL 1 pase `KAN-9` a **Hecho**, creáis vuestra rama desde `main` y arrancáis backend y web en paralelo.
+1. **ROL 1 · Javier Jaenes (`M0 + M4`):** `KAN-7`..`KAN-10` (`M0`) ya están **Hecho** y fusionados en `main`. Arranca ahora la fase *Extras IA* (`KAN-25`..`KAN-28`).
+2. **ROL 3 · Marco Barbero (`M3`):** Haz `git pull origin main`, crea tu rama `feat/mobile-grada` y arranca `KAN-19` (levantar proyecto React Native + permisos `AndroidManifest.xml` + probar `.apk` en móvil) y `KAN-20` (Login JWT contra `M0`).
+3. **ROL 2 · Mario Villa (`M1`) y ROL 4 · Javier Samaniego (`M2 + QA`):**
+   * Como `KAN-9` ya está en **Hecho** en `main`, ya estáis **desbloqueados** para hacer `git pull origin main`, crear vuestras ramas (`feat/banquillo` y `feat/despacho`) y arrancar backend + web en paralelo siguiendo vuestros playbooks (`07` / `08`) y `03_base_de_datos_y_contratos_de_api.md`.
 
 ---
 

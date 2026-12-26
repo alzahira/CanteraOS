@@ -30,8 +30,8 @@ REGLAS ESTRICTAS DE COLABORACIÓN (NO VIOLAR):
 
 ## 2. Tarjetas de Encargo por Rol (4 Personas · 5 Módulos)
 
-### 🧱 ENCARGO A0 — ROL 1 (Núcleo, Auth, Club e Infraestructura)
-> **Cuándo lanzar:** Día 1 (Bloqueante). Una vez fusionado en `main`, el mismo ROL 1 continúa con **A4 (Extras IA)** mientras ROL 2, ROL 3 y ROL 4 trabajan en paralelo.
+### 🧱 ENCARGO A0 — ROL 1 · Javier Jaenes Molina (`@alzahira`) — *(M0 ✅ Completado en `main`)*
+> **Estado:** `M0` ya completado y fusionado en `main`. Ahora **ROL 1** continúa con **A4 (Extras IA)** mientras **ROL 2 (Mario)**, **ROL 3 (Marco)** y **ROL 4 (Javier Samaniego)** trabajan en paralelo.
 
 ```text
 TU ROL: Agente A0 (Arquitecto Base e Integración · ROL 1).
@@ -52,7 +52,7 @@ ENTREGABLES:
 5. Base Web en React + Tailwind (tomando la identidad visual de `Frontend_Web/CanteraOS-main`): pantalla de Login, `AuthContext` y enrutado protegido que redirige a `/despacho` (si es DIRECTIVA) o `/banquillo` (si es ENTRENADOR).
 ```
 
-### 📋 ENCARGO A1 — ROL 2 (El Banquillo — Entrenadores)
+### 📋 ENCARGO A1 — ROL 2 · Mario Villa Carro (`@marioovc`) — *(El Banquillo — Entrenadores)*
 
 ```text
 TU ROL: Agente A1 (Módulo El Banquillo · ROL 2).
@@ -75,7 +75,7 @@ ENTREGABLES:
    - Pase de lista, cierre de acta post-partido y tablón de anuncios.
 ```
 
-### 🏢 ENCARGO A2 — ROL 4 (El Despacho — Directiva y Cuotas Manuales)
+### 🏢 ENCARGO A2 — ROL 4 · Javier Samaniego Rodríguez (`@Jxvi07`) — *(El Despacho — Directiva y Cuotas Manuales)*
 
 ```text
 TU ROL: Agente A2 (Módulo El Despacho · ROL 4).
@@ -98,7 +98,7 @@ ENTREGABLES:
    - Gestión de patrocinadores con vista previa de logotipo.
 ```
 
-### 📱 ENCARGO A3 — ROL 3 (La Grada — App Móvil Android)
+### 📱 ENCARGO A3 — ROL 3 · Marco Barbero Gómez (`@MarcoBarberoG`) — *(La Grada — App Móvil Android)*
 
 ```text
 TU ROL: Agente A3 (Módulo La Grada - App Móvil Android React Native · ROL 3).
@@ -122,7 +122,7 @@ ENTREGABLES:
    - **Inalámbricos BLE (5.2.c):** Solicitar permisos Bluetooth en Android y listar dispositivos BLE cercanos con su nombre y RSSI.
 ```
 
-### 🎙️ ENCARGO A4 — ROL 1 (Extras IA, Cartelería y Cromos)
+### 🎙️ ENCARGO A4 — ROL 1 · Javier Jaenes Molina (`@alzahira`) — *(Extras IA, Cartelería y Cromos)*
 
 ```text
 TU ROL: Agente A4 (Módulos Estrella: Marcador por Voz, Cartelería y Cromos · ROL 1, tras cerrar A0).

@@ -1,6 +1,6 @@
 # 🎯 Guion Genérico de Equipo, Presentación y Mapa de Conexiones — CanteraOS
 
-> **Documento agnóstico de personas:** Cada bloque está definido por **Rol/Módulo (`M0`–`M4`)** sin nombres propios. El equipo puede asignarse los roles libremente según afinidad técnica (Backend/DevOps, Web Full-Stack, Móvil Android o Automatización IA).
+> **Reparto confirmado (4 personas · 5 módulos `M0`–`M4`):** Javier Jaenes Molina (`ROL 1 · M0+M4`), Mario Villa Carro (`ROL 2 · M1`), Marco Barbero Gómez (`ROL 3 · M3`) y Javier Samaniego Rodríguez (`ROL 4 · M2+QA`). El núcleo `M0` ya está completado y fusionado en `main`.
 
 ---
 
@@ -34,12 +34,12 @@ En la mayoría de clubes de fútbol base amateur o semiprofesional, la operativa
 
 Como el proyecto tiene **5 módulos técnicos (`M0`–`M4`)** y sois **4 personas**, el reparto más eficaz une en **ROL 1** el núcleo (`M0`, Días 1–2) y la automatización IA (`M4`, de mayor riesgo técnico), mientras **ROL 4** asume *El Despacho* (`M2`, CRUD clásico sin Stripe) más el liderazgo de **QA, pruebas y manuales**:
 
-| Rol (4 Personas) | Módulos | Perfil Recomendado | Carga Real | Referencia Visual Ya Disponible |
-| :--- | :--- | :--- | :--- | :--- |
-| **ROL 1** | **M0 + M4** *(Núcleo/Auth/CI + Extras IA)* | Backend / DevOps / Automatización IA | `44 pts` · Días 1–2 levanta Docker, Postgres, JWT, seed y shell Web (`M0`); luego Bot Telegram + n8n + IA, marcador live, cromos FIFA y cartel PNG (`M4`). | Shell Web + diálogo base de cartel en `Frontend_Web/CanteraOS-main` |
-| **ROL 2** | **M1** *(El Banquillo)* | Full-Stack (Spring + React) | `26 pts` · Tablas `events`, `callups`, `lineups`, `announcements` + vistas web de convocatorias, pizarra 4-3-3 con suplentes, pase de lista, acta y tablón. | Vistas de entrenador en `Frontend_Web/CanteraOS-main` |
-| **ROL 3** | **M3** *(La Grada · App Android)* | Móvil (React Native / Android) | `34 pts` · App Android `.apk` completa (4 pestañas, GPS, BLE, `AsyncStorage` offline, cromo, marcador) + evidencias 5.2 DAM. *(ROL 4 puede ayudarle con `/grada/sync`)*. | Pantallas y flujo en `Frontend_App/CanteraOS_App` |
-| **ROL 4** | **M2 + QA** *(El Despacho + Calidad/Defensa)* | Full-Stack + QA/Seguridad | `26 pts` · Tablas `fees`, `sponsors` + CRUD plantillas/cuotas manuales/patrocinadores (`M2`) + pruebas `T-01`..`T-06`, manuales y coordinación de defensa. | Vistas de directiva en `Frontend_Web/CanteraOS-main` |
+| Rol (4 Personas) | Titular Confirmado | Módulos | Perfil Recomendado | Carga Real | Referencia Visual Ya Disponible |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **ROL 1** | **Javier Jaenes Molina** (`@alzahira`) | **M0 + M4** *(Núcleo/Auth/CI + Extras IA)* | Backend / DevOps / Automatización IA | `44 pts` · Días 1–2 levanta Docker, Postgres, JWT, seed y shell Web (`M0` — **completado y fusionado en `main`**); luego Bot Telegram + n8n + IA, marcador live, cromos FIFA y cartel PNG (`M4`). | Shell Web + diálogo base de cartel en `Frontend_Web/CanteraOS-main` |
+| **ROL 2** | **Mario Villa Carro** (`@marioovc`) | **M1** *(El Banquillo)* | Full-Stack (Spring + React) | `26 pts` · Tablas `events`, `callups`, `lineups`, `announcements` + vistas web de convocatorias, pizarra 4-3-3 con suplentes, pase de lista, acta y tablón. | Vistas de entrenador en `Frontend_Web/CanteraOS-main` |
+| **ROL 3** | **Marco Barbero Gómez** (`@MarcoBarberoG`) | **M3** *(La Grada · App Android)* | Móvil (React Native / Android) | `34 pts` · App Android `.apk` completa (4 pestañas, GPS, BLE, `AsyncStorage` offline, cromo, marcador) + evidencias 5.2 DAM. *(ROL 4 puede ayudarle con `/grada/sync`)*. | Pantallas y flujo en `Frontend_App/CanteraOS_App` |
+| **ROL 4** | **Javier Samaniego Rodríguez** (`@Jxvi07`) | **M2 + QA** *(El Despacho + Calidad/Defensa)* | Full-Stack + QA/Seguridad | `26 pts` · Tablas `fees`, `sponsors` + CRUD plantillas/cuotas manuales/patrocinadores (`M2`) + pruebas `T-01`..`T-06`, manuales y coordinación de defensa. | Vistas de directiva en `Frontend_Web/CanteraOS-main` |
 
 ---
 

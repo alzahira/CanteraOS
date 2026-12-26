@@ -50,12 +50,12 @@ La operativa diaria de un club de fútbol base suele repartirse entre grupos de 
 
 El proyecto está estructurado por paquetes exclusivos para trabajar en paralelo sin conflictos de *merge*:
 
-| Rol | Módulos | Epics Jira | Carpetas de Propiedad | Playbook y Prompt |
-| :--- | :--- | :--- | :--- | :--- |
-| **ROL 1** | **M0 + M4** *(Núcleo, Auth/CI + Extras IA)* | `KAN-1`, `KAN-5` | `docker-compose.yml`, `.github/workflows/`, `automation/n8n/`, `backend/.../{config,shared,auth,club,extras}`, `web/src/{api,context,components,modules/extras}` | [M0 Núcleo](Documentos/06_playbook_modulo_0_nucleo.md) · [M4 Extras IA](Documentos/10_playbook_modulo_4_extras_ia.md) |
-| **ROL 2** | **M1** *(El Banquillo)* | `KAN-2` | `backend/.../banquillo`, `web/src/modules/banquillo` | [M1 Banquillo](Documentos/07_playbook_modulo_1_banquillo.md) |
-| **ROL 3** | **M3** *(La Grada · App Android)* | `KAN-4` | `mobile/` (completo), `backend/.../grada` | [M3 La Grada](Documentos/09_playbook_modulo_3_la_grada.md) |
-| **ROL 4** | **M2 + QA** *(El Despacho + Pruebas y Defensa)* | `KAN-3`, `KAN-6` | `backend/.../despacho`, `web/src/modules/despacho` | [M2 Despacho](Documentos/08_playbook_modulo_2_despacho.md) |
+| Rol | Integrante (GitHub) | Módulos | Epics Jira | Carpetas de Propiedad | Playbook y Prompt |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **ROL 1** | **Javier Jaenes Molina** (`@alzahira`) | **M0 + M4** *(Núcleo, Auth/CI + Extras IA)* | `KAN-1`, `KAN-5` | `docker-compose.yml`, `.github/workflows/`, `automation/n8n/`, `backend/.../{config,shared,auth,club,extras}`, `web/src/{api,context,components,modules/extras}` | [M0 Núcleo](Documentos/06_playbook_modulo_0_nucleo.md) · [M4 Extras IA](Documentos/10_playbook_modulo_4_extras_ia.md) |
+| **ROL 2** | **Mario Villa Carro** (`@marioovc`) | **M1** *(El Banquillo)* | `KAN-2` | `backend/.../banquillo`, `web/src/modules/banquillo` | [M1 Banquillo](Documentos/07_playbook_modulo_1_banquillo.md) |
+| **ROL 3** | **Marco Barbero Gómez** (`@MarcoBarberoG`) | **M3** *(La Grada · App Android)* | `KAN-4` | `mobile/` (completo), `backend/.../grada` | [M3 La Grada](Documentos/09_playbook_modulo_3_la_grada.md) |
+| **ROL 4** | **Javier Samaniego Rodríguez** (`@Jxvi07`) | **M2 + QA** *(El Despacho + Pruebas y Defensa)* | `KAN-3`, `KAN-6` | `backend/.../despacho`, `web/src/modules/despacho` | [M2 Despacho](Documentos/08_playbook_modulo_2_despacho.md) |
 
 ---
 

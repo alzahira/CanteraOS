@@ -8,12 +8,12 @@ Este documento establece la organización del equipo humano, el reparto de respo
 
 Para que los **4 integrantes** y sus respectivos agentes de IA trabajen en paralelo sin provocar conflictos de fusión (*merge conflicts*), el proyecto se divide en 5 módulos técnicos (`M0`–`M4`) agrupados en **4 roles equilibrados**. Cada persona es dueña exclusiva de sus paquetes en backend, su carpeta en frontend/móvil y sus migraciones SQL.
 
-| Rol | Módulos Asignados | Área | Carpetas de Propiedad Exclusiva | Ramas de Trabajo |
-| :--- | :--- | :--- | :--- | :--- |
-| **ROL 1** | **M0 + M4** | **Núcleo, Auth, Infraestructura y Extras IA** | `backend/.../{config,shared,auth,club,extras}`, `automation/n8n`, `docker-compose.yml`, `.github/workflows`, `web/src/{api,context,components,App.tsx}`, `web/src/modules/extras` | `main` / `feat/core-base` y `feat/extras-ia` |
-| **ROL 2** | **M1** | **El Banquillo** (Entrenadores) | `backend/.../banquillo`, `web/src/modules/banquillo` | `feat/banquillo` |
-| **ROL 3** | **M3** | **La Grada** (App Móvil Android + 5.2 DAM) | `mobile/` (completo), `backend/.../grada` *(con apoyo opcional de ROL 4 en `/grada/sync`)* | `feat/mobile-grada` |
-| **ROL 4** | **M2 + QA** | **El Despacho** (Directiva/Cuotas) + **QA/Defensa** | `backend/.../despacho`, `web/src/modules/despacho` | `feat/despacho` |
+| Rol | Titular Confirmado | Módulos Asignados | Área | Carpetas de Propiedad Exclusiva | Ramas de Trabajo |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **ROL 1** | **Javier Jaenes Molina** (`@alzahira`) | **M0 + M4** | **Núcleo, Auth, Infraestructura y Extras IA** | `backend/.../{config,shared,auth,club,extras}`, `automation/n8n`, `docker-compose.yml`, `.github/workflows`, `web/src/{api,context,components,App.tsx}`, `web/src/modules/extras` | `main` / `feat/core-base` *(M0 ✅)* y `feat/extras-ia` |
+| **ROL 2** | **Mario Villa Carro** (`@marioovc`) | **M1** | **El Banquillo** (Entrenadores) | `backend/.../banquillo`, `web/src/modules/banquillo` | `feat/banquillo` |
+| **ROL 3** | **Marco Barbero Gómez** (`@MarcoBarberoG`) | **M3** | **La Grada** (App Móvil Android + 5.2 DAM) | `mobile/` (completo), `backend/.../grada` *(con apoyo opcional de ROL 4 en `/grada/sync`)* | `feat/mobile-grada` |
+| **ROL 4** | **Javier Samaniego Rodríguez** (`@Jxvi07`) | **M2 + QA** | **El Despacho** (Directiva/Cuotas) + **QA/Defensa** | `backend/.../despacho`, `web/src/modules/despacho` | `feat/despacho` |
 
 ---
 
@@ -34,7 +34,7 @@ Para que los **4 integrantes** y sus respectivos agentes de IA trabajen en paral
 ## 3. Hoja de Ruta en 4 Semanas
 
 ### Semana 1 — Cimientos, Contratos y Pruebas de Riesgo Técnico
-* **Días 1–2 (Bloqueante):** **ROL 1 (M0)** inicializa el monorepo, Docker Compose (PostgreSQL 16), seguridad JWT, entidades base (`clubs`, `users`, `teams`, `players`) y datos de demo estables en `main`.
+* **Días 1–2 (Bloqueante · ✅ Completado en `main`):** **ROL 1 · Javier Jaenes Molina (M0)** inicializó el monorepo, Docker Compose (PostgreSQL 16), seguridad JWT, entidades base (`clubs`, `users`, `teams`, `players`) y datos de demo estables en `main`.
 * **Días 3–5 (En paralelo):**
   * **ROL 1 (M4):** Tras fusionar `M0`, valida el flujo crítico de riesgo: audio en Telegram $\rightarrow$ n8n $\rightarrow$ transcripción IA $\rightarrow$ `POST` en Spring Boot.
   * **ROL 2 (M1):** Crea endpoints y vista básica para publicar partidos y convocatorias en *El Banquillo*.

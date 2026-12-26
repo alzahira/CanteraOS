@@ -1,7 +1,7 @@
 # ⚽ CanteraOS — Resumen Ejecutivo y Visión del Proyecto
 
 **Proyecto de Fin de Ciclo Formativo de Grado Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)**  
-**Equipo de desarrollo:** 4 integrantes (reparto modular en 4 roles genéricos: `ROL-1 Núcleo + Extras IA`, `ROL-2 Banquillo`, `ROL-3 La Grada Móvil`, `ROL-4 Despacho + QA`).
+**Equipo de desarrollo:** 4 integrantes (`ROL 1 · Javier Jaenes Molina`: Núcleo M0 + Extras IA M4 · `ROL 2 · Mario Villa Carro`: El Banquillo M1 · `ROL 3 · Marco Barbero Gómez`: La Grada Móvil M3 · `ROL 4 · Javier Samaniego Rodríguez`: El Despacho M2 + QA).
 
 ---
 

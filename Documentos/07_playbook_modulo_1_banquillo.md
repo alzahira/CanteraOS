@@ -1,6 +1,6 @@
 # 📋 Playbook Módulo M1 — El Banquillo (Entrenadores)
 
-> **Rol:** **ROL 2** (Desarrollador Full-Stack de El Banquillo — Gestión deportiva y convocatorias).  
+> **Rol:** **ROL 2 · Mario Villa Carro** (`@marioovc`) — *(Desarrollador Full-Stack de El Banquillo — Gestión deportiva y convocatorias)*.  
 > **Rama Git:** `feat/banquillo`.  
 > **Carpetas de Propiedad Exclusiva:**  
 > `backend/.../banquillo/**`, `backend/.../db/migration/V20261210_02*`, `web/src/modules/banquillo/**`.

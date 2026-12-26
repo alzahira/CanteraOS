@@ -1,6 +1,6 @@
 # 🏢 Playbook Módulo M2 — El Despacho (Directiva, Cuotas Manuales y QA Seguridad)
 
-> **Rol:** **ROL 4** (Desarrollador de El Despacho + Liderazgo QA, Seguridad y Defensa).  
+> **Rol:** **ROL 4 · Javier Samaniego Rodríguez** (`@Jxvi07`) — *(Desarrollador de El Despacho + Liderazgo QA, Seguridad y Defensa)*.  
 > **Rama Git:** `feat/despacho`.  
 > **Carpetas de Propiedad Exclusiva:**  
 > `backend/.../despacho/**`, `backend/.../db/migration/V20261210_03*`, `web/src/modules/despacho/**`.
